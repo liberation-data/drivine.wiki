@@ -1,7 +1,7 @@
 Under construction - details will be added in the following days. In the meantime: 
 
 * Check the sample application. 
-* Send us a tweet (@doctor_cerulean). 
+* Send us a tweet: <a href="https://twitter.com/doctor_cerulean">@doctor_cerulean</a>. 
 
 # Quick Start! 
 
