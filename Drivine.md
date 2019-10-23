@@ -2,7 +2,7 @@
 
 Get started in two minutes. 
 
-* [Quick Start|Quick-Start]
+* [Quick Start](Quick-Start) 
 
 # Main Track
 
@@ -10,7 +10,7 @@ Understand how to build highly scaleable, well-architected applications with Dri
 
 * [Introduction](Introduction) 
 * [Repositories](Repositories)
-* [Transactions[(Transactions)
+* [Transactions](Transactions)
 
 # Advanced Topics
 
@@ -19,4 +19,4 @@ Understand how to build highly scaleable, well-architected applications with Dri
 For contributors or curious folks. 
 
 * [Transaction Manager](Transaction-Manager)
-* [[Contribution Guide|Contribution-Guide]]
+* [Contribution Guide]Contribution-Guide)
