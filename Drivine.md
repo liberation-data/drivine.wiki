@@ -1,3 +1,8 @@
+Under construction - details will be added in the following days. In the meantime: 
+
+* Check the sample application. 
+* Send us a tweet (@doctor_cerulean). 
+
 # Quick Start! 
 
 Get started in two minutes. 
