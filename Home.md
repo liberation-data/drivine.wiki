@@ -1,8 +1,3 @@
-Under construction - details will be added in the following days. In the meantime: 
-
-* Check the <a href="https://github.com/liberation-data/drivine-inspiration">sample application</a>. 
-* Send us a tweet: <a href="https://twitter.com/doctor_cerulean">@doctor_cerulean</a>. 
-
 # Quick Start! 
 
 Get started in two minutes. 
