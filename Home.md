@@ -7,7 +7,7 @@ Under construction - details will be added in the following days. In the meantim
 
 Get started in two minutes. 
 
-* [Quick Start](https://github.com/liberation-data/drivine-inspiration) 
+* [Quick Start](Quick-Start) 
 
 # Main Track
 
