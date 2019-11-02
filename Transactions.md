@@ -46,7 +46,7 @@ By default the decorator will start a new transaction if one does not exist. Oth
 
 We can now compose transactional services from one or more repositories as follows:
 
-```
+```typescript
 export class TransferService {
 
     constructor(public readonly accountRepo: AccountRepository) {}
