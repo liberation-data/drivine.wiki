@@ -1,1 +1,1 @@
-Send us a tweet! <a href="https://twitter.com/doctor_cerulean">@doctor_cerulean</a>. 
+If you're looking for a quick start try the <a href="https://github.com/liberation-data/drivine-inspiration">sample application</a>. Something not clear? Send us a tweet! <a href="https://twitter.com/doctor_cerulean">@doctor_cerulean</a>.
