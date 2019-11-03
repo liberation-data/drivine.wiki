@@ -1,10 +1,10 @@
-# First install Drivine
+## First install Drivine
 
 ```
 npm install @liberation-data/drivine
 ``` 
 
-# Define a named connection
+## Define a named connection
 
 #### .env
 ```
@@ -26,7 +26,7 @@ TRAFFIC_DATABASE_DEFAULT_GRAPH_PATH=traffic
 
 You can also define a default connection with no name prefix. 
 
-# Add the Drivine Module and Enable Declarative Transactions
+## Add the Drivine Module and Enable Declarative Transactions
 
 ```typescript
 import { DrivineModule, DrivineModuleOptions } from '@liberation-data/drivine/DrivineModule';
@@ -75,7 +75,7 @@ export class RouteRepository {
 }
 ```
 
-## Even Quicker Start 
+## Even Quicker Start?
 
 Clone the [starter template](https://github.com/liberation-data/drivine-inspiration) and start hacking. This module 
 contains a basic starter template. Also, so that you can get rolling as quickly as possible, a number a graph database koans, for typical use-cases - recommendations, social networks, etc, each presented in a Drivine style.  
