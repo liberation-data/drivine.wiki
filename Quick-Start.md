@@ -1,8 +1,10 @@
+# First install Drivine
+
 ```
 npm install @liberation-data/drivine
 ``` 
 
-# Define a Named (or default) Connection
+# Define a named connection
 
 #### .env
 ```
@@ -22,7 +24,9 @@ TRAFFIC_DATABASE_IDLE_TIMEOUT=500
 TRAFFIC_DATABASE_DEFAULT_GRAPH_PATH=traffic
 ```
 
-### Add the Drivine Module and Enable Declarative Transactions
+You can also define a default connection with no name prefix. 
+
+# Add the Drivine Module and Enable Declarative Transactions
 
 ```typescript
 import { DrivineModule, DrivineModuleOptions } from '@liberation-data/drivine/DrivineModule';
