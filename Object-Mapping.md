@@ -27,7 +27,7 @@ In order to benefit from cleanly architected code that can scale to many thousan
 * Queries are injected to be used in repositories with a decorator.
 * Rather than defining a generalised set of entities, focus on use-case specific scenarios that project or update a sub-graph from the underlying whole graph. You can extract generalised entities later on, however avoid big design up-front.
 
-## What can be mapped:
+## Object Mapping with Class Transformer:
 
 We can need perform type-coercion of dates, numbers or enums. We can load a set of related entities into a type. Object mapping is provided by the class transformer.
 
@@ -60,3 +60,24 @@ export class Route {
     }
 }
 ```
+
+## Object Mapping Manually 
+
+If you wish, you can map the results yourself or return a plain `any` typed object. Here's an example: 
+
+```typescript 
+@Injectable()
+export class HealthRepository {
+    public constructor(public readonly persistenceManager: NonTransactionalPersistenceManager) {}
+
+    public async countAllVertices(): Promise<number> {
+
+        return this.persistenceManager.getOne<number>(
+            new QuerySpecification(`match (n) return count(n) as count`)
+                .map((it) => it.count);
+        );
+    }
+}
+```
+
+Instead of calling the `transform` method on query builder call `map`. Alternatively if neither `tranform` nor `map` method is called, then plain `any` typed results are returned. 
