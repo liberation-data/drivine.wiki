@@ -1,1 +1,1 @@
-If you're looking for a quick start try the <a href="https://github.com/liberation-data/drivine-inspiration">sample application</a>. Something not clear? Send us a <a href="https://twitter.com/doctor_cerulean">tweet!</a>
+Looking for a quick start? Try the <a href="https://github.com/liberation-data/drivine-inspiration">sample application</a> | Something not clear? Send us a <a href="https://twitter.com/doctor_cerulean">tweet!</a> | <a href="https://drivine.org">drivine.org</a>
