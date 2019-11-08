@@ -16,8 +16,6 @@ Understand how to build highly scaleable, well-architected applications with Dri
 * [Object Mapping](Object-Mapping)
 * [Testing](Testing)
 
-# Advanced Topics
-
 # Under the Hood
 
 For contributors or curious folks. 
