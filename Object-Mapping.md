@@ -33,16 +33,16 @@ We can need perform type-coercion of dates, numbers or enums. We can load a set 
 
 ```typescript
 export class Route {
-    public readonly start: string;
-    public readonly destination: string;
-    public readonly metros: string[];
+    readonly start: string;
+    readonly destination: string;
+    readonly metros: string[];
     @Expose({ name: 'travel_time' })
     public readonly travelTime: number;
 
     @Type(() => Photo)
-    public readonly significantSites: Photo[];
+    readonly significantSites: Photo[];
 
-    public constructor(start: string, destination: string, metros: string[], travelTime: number) {
+    constructor(start: string, destination: string, metros: string[], travelTime: number) {
         this.start = start;
         this.destination = destination;
         this.metros = metros;
@@ -80,4 +80,4 @@ export class HealthRepository {
 }
 ```
 
-Instead of calling the `transform` method on query builder call `map`. Alternatively if neither `tranform` nor `map` method is called, then plain `any` typed results are returned. 
+Instead of calling the `transform` method on query builder call `map`. Alternatively if neither `transform` nor `map` method is called, then plain `any` typed results are returned. 
