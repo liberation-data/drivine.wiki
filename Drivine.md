@@ -9,7 +9,7 @@ Get started in two minutes.
 Understand how to build highly scaleable, well-architected applications with Drivine. 
 
 * [Introduction](Introduction) 
-* [Connection Manager](Connection-Manager)
+* [Persistence Manager](Persistence-Manager)
 * [Repositories](Repositories)
 * [Transactions](Transactions)
 * [Cursors](Cursors)
