@@ -22,15 +22,14 @@ And then simply apply the Transactional() decorator to any transactional methods
 @Injectable()
 export class RouteRepository {
 
-    public constructor(
-        public readonly persistenceManager: TransactionalPersistenceManager,
-        @InjectCypher('@/traffic/routesBetween')
-        public readonly routesBetween: string
+    constructor(
+        @InjectPersistenceManager() readonly persistenceManager: PersistenceManager,
+        @InjectCypher('@/traffic/routesBetween') readonly routesBetween: string
     ) {
     }
 
     @Transactional()
-    public async findFastestBetween(start: string,destination: string): Promise<Route> {
+    async findFastestBetween(start: string, destination: string): Promise<Route> {
         return this.persistenceManager.getOne(
             new QuerySpecification<Route>()
                 .withStatement(this.routesBetween)
@@ -49,11 +48,11 @@ We can now compose transactional services from one or more repositories as follo
 ```typescript
 export class TransferService {
 
-    constructor(public readonly accountRepo: AccountRepository) {}
+    constructor(readonly accountRepo: AccountRepository) {}
 
 
     @Transactional()
-    public async transfer(sourceId: string, targetId: string, amount: number): Promise<void> {
+    async transfer(sourceId: string, targetId: string, amount: number): Promise<void> {
 
         const sourceAccount = await this.accountRepo.findById(sourceId);
         sourceAccount.deductFunds(amount);
