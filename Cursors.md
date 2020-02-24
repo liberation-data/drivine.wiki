@@ -6,7 +6,7 @@ Let’s explore. In the example below, the repository method promises to return 
 
 ```typescript
 @Transactional()
-public async findRoutesBetween(start: string, destination: string): Promise<Cursor<Route>> {
+async findRoutesBetween(start: string, destination: string): Promise<Cursor<Route>> {
     return this.persistenceManager.openCursor(
         new CursorSpecification<Route>()
             .withStatement(this.routesBetween)
