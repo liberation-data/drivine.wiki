@@ -5,9 +5,10 @@ Simply by using composition, the PersistenceManager can be used to implement rep
 ```typescript
 @Injectable()
 export class HealthRepository {
-    public constructor(public readonly persistenceManager: NonTransactionalPersistenceManager) {}
 
-    public async countAllVertices(): Promise<number> {
+    constructor(@InjectPersistenceManager() readonly persistenceManager: NonTransactionalPersistenceManager) {}
+
+    async countAllVertices(): Promise<number> {
 
         return this.persistenceManager.getOne<number>(
             new QuerySpecification(`match (n) return count(n) as count`)
