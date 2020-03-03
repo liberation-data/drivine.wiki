@@ -2,7 +2,7 @@ Drivine supports the creation of integration and end-to-end tests that run insid
 
 ```typescript
 it('should return the fastest route between start and dest ', async () => {
-    return inTestContext().run(async () => {
+    return inDrivineContext().withTransaction({rollback: true}).run(async () => {
         const result = await request(app.getHttpServer())
             .get('/routes/between/Pigalle/NYC')
             .expect(HttpStatus.OK);
@@ -15,9 +15,35 @@ it('should return the fastest route between start and dest ', async () => {
 In the event of trouble-shooting, if we would like to explore what actually happened in the database, we can use:
 
 ```typescript
-return inTestContext().withRollback(false).run(async () => {
+return inDrivineContext().withTransaction({rollback: false}).run(async () => {
     // Now the transaction will be committed.
 });
 ```
                 
+# Bootstrapping All Tests
+
+Avoid repetition. It is possible to run all tests for a given spec with Drivine, by adding RunWithDrivine() at the top of the spec:
+
+```typescript 
+RunWithDrivine();
+describe('RouteRepository', () => {
+    let repo: RouteRepository;
+
+    beforeAll(async () => {
+        const app: TestingModule = await Test.createTestingModule({
+            imports: [AppModule],
+            providers: [RouteRepository],
+            controllers: []
+        }).compile();
+        repo = app.get(RouteRepository);
+    });
+
+    it('should find routes between two cities, ordered by most expedient', async () => {
+        const results = await repo.findRoutesBetween('Cavite Island', 'NYC');
+        expect(results.length).toBeGreaterThan(0);
+        expect(results[0].travelTime).toEqual(26);
+    });
+
+});
+```
 
