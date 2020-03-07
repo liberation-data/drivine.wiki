@@ -26,13 +26,9 @@ TRAFFIC_DATABASE_DEFAULT_GRAPH_PATH=traffic
 
 You can also define a default connection with no name prefix. 
 
-## Add the Drivine Module and Enable Declarative Transactions
+## Add the Drivine Module
 
 ```typescript
-import { DrivineModule, DrivineModuleOptions } from '@liberation-data/drivine/DrivineModule';
-import { ConnectionProviderRegistry } from '@liberation-data/drivine/connection/ConnectionProviderRegistry';
-import {TransactionContextMiddleware} from "@liberation-data/drivine/transaction/TransactionContextMIddleware";
-
 @Module({
     imports: [
         DrivineModule.withOptions(<DrivineModuleOptions> {
