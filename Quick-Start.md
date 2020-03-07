@@ -37,19 +37,14 @@ import {TransactionContextMiddleware} from "@liberation-data/drivine/transaction
     imports: [
         DrivineModule.withOptions(<DrivineModuleOptions> {
             connectionProviders: [
-                ConnectionProviderRegistry.buildOrResolveFromEnv('NEO')
+                DatabaseRegistry.buildOrResolveFromEnv('NEO')
             ]
         }),
     ],
     providers: [RouteRepository],
     controllers: [RouteController],
 })
-export class AppModule implements NestModule {
-
-    public configure(consumer: MiddlewareConsumer): any {
-        consumer.apply(TransactionContextMiddleware).forRoutes('**/**');
-    }
-}
+export class AppModule implements NestModule {}
 ```
 
 ## Off To The Races!
@@ -57,9 +52,10 @@ export class AppModule implements NestModule {
 ```typescript
 @Injectable()
 export class RouteRepository {
-    public constructor(
-        public readonly persistenceManager: TransactionalPersistenceManager,
-        @InjectCypher('@/traffic/routesBetween')) {
+
+    constructor(
+        @InjectPersistenceManager() readonly persistenceManager: PersistenceManager,
+        @InjectCypher('@/traffic/routesBetween') readonly routesBetween: Statement) {
     }
 
     @Transactional() // Has default Propagation.REQUIRED - so partipicate in a current txn, or start one.
