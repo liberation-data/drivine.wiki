@@ -55,7 +55,7 @@ export class RouteRepository {
     }
 
     @Transactional() // Has default Propagation.REQUIRED - so partipicate in a current txn, or start one.
-    public async findFastestBetween(start: string, destination: string): Promise<Route> {
+    async findFastestBetween(start: string, destination: string): Promise<Route> {
         return this.persistenceManager.getOne(
             new QuerySpecification<Route>()
                 .withStatement(this.routesBetween)
